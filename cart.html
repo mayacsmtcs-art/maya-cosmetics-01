@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Bag | MAYA Beauty</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body style="background-color: #fffafb;">
+
+    <header class="main-header">
+        <div class="header-container">
+            <nav class="left-nav"><a href="index.html">← Continue Shopping</a></nav>
+            <div class="logo"><img src="logo.png" alt="MAYA"></div>
+            <div class="right-icons">
+                <div class="cart-wrapper">
+                    <i class="fa-solid fa-bag-shopping icon"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 style="text-align: center; font-family: 'Playfair Display', serif; margin-bottom: 30px;">Your Shopping Bag</h1>
+
+        <div id="cartItemsList" style="margin-bottom: 40px;"></div>
+
+        <section id="finalOrderSection" class="order-form-container">
+            <h2 style="text-align: center; margin-bottom: 30px; font-family: 'Playfair Display', serif;">Shipping Information</h2>
+            
+            <form id="cartForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="custName" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone Number 1</label>
+                        <input type="tel" id="custPhone" placeholder="01XXXXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number 2</label>
+                        <input type="tel" id="custPhone2" placeholder="Alternative number">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Detailed Address</label>
+                    <textarea id="fullAddress" placeholder="Area, Street, Building, Apartment..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Governorate</label>
+                        <select id="gov-select" onchange="updateAreas()" required>
+                            <option value="">Select Governorate</option>
+                            </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Area / City</label>
+                        <select id="area-select" onchange="calculateFinalTotal()" required disabled>
+                            <option value="">Select area...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="cartSummaryBox" class="payment-summary"></div>
+
+                <div class="instapay-card">
+                    <div class="instapay-header">
+                        <i class="fa-solid fa-money-bill-transfer" style="color: #0077b6;"></i>
+                        <span>InstaPay Deposit (العربون)</span>
+                    </div>
+                    <p style="font-size: 11px; color: #666; margin-bottom: 10px;">يرجى تحويل مبلغ العربون الموضح أعلاه لتأكيد الطلب</p>
+                    <div class="number-box">
+                        <span id="instapayNum" style="font-weight: bold; letter-spacing: 1px;">01020127108</span>
+                        <button type="button" class="copy-btn" onclick="copyNumber()">Copy</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" onclick="sendFullOrder(event)">
+                    Send Order via WhatsApp <i class="fa-brands fa-whatsapp" style="margin-left: 5px;"></i>
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <script src="cart-logic.js"></script>
+    <script>
+        function copyNumber() {
+            const num = document.getElementById('instapayNum').innerText;
+            navigator.clipboard.writeText(num);
+            alert("Number copied! ✅");
+        }
+    </script>
+</body>
+</html>
